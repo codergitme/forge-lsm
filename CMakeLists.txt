@@ -20,7 +20,18 @@ find_package(Threads REQUIRED)
 # Downstream modules should append their .cpp files to the corresponding list.
 # -----------------------------------------------------------------------------
 set(FORGE_UTIL_SOURCES
-    # Populated by core-arch in src/util/
+    src/util/arena.cpp
+    src/util/bloom.cpp
+    src/util/cache.cpp
+    src/util/coding.cpp
+    src/util/crc32c.cpp
+    src/util/env.cpp
+    src/util/filename.cpp
+    src/util/hash.cpp
+    src/util/internal_key.cpp
+    src/util/iterator.cpp
+    src/util/status.cpp
+    src/util/write_batch.cpp
 )
 
 set(FORGE_WAL_SOURCES
