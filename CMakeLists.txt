@@ -35,19 +35,32 @@ set(FORGE_UTIL_SOURCES
 )
 
 set(FORGE_WAL_SOURCES
-    # Add src/wal/*.cpp here
+    src/wal/log_reader.cpp
+    src/wal/log_writer.cpp
 )
 
 set(FORGE_MEMTABLE_SOURCES
-    # Add src/memtable/*.cpp here
+    src/memtable/memtable.cpp
 )
 
 set(FORGE_SSTABLE_SOURCES
-    # Add src/sstable/*.cpp here
+    src/sstable/block.cpp
+    src/sstable/block_builder.cpp
+    src/sstable/filter_block.cpp
+    src/sstable/format.cpp
+    src/sstable/merger.cpp
+    src/sstable/table.cpp
+    src/sstable/table_builder.cpp
+    src/sstable/table_cache.cpp
+    src/sstable/two_level_iterator.cpp
 )
 
 set(FORGE_ENGINE_SOURCES
-    # Add src/engine/*.cpp here
+    src/engine/builder.cpp
+    src/engine/db_impl.cpp
+    src/engine/db_iter.cpp
+    src/engine/version_edit.cpp
+    src/engine/version_set.cpp
 )
 
 set(FORGE_ALL_SOURCES
