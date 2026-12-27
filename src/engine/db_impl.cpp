@@ -607,7 +607,10 @@ void DBImpl::BackgroundCompaction() {
 }
 
 void DBImpl::CleanupCompaction(CompactionState* compact) {
-  compact->builder.reset();
+  if (compact->builder != nullptr) {
+    compact->builder->Abandon();
+    compact->builder.reset();
+  }
   compact->outfile.reset();
   for (const auto& out : compact->outputs) {
     pending_outputs_.erase(out.number);
@@ -1236,7 +1239,7 @@ void DBImpl::CompactRange(const std::string_view* begin,
   }
 
   Flush();
-  for (int level = 0; level <= max_level_with_files; ++level) {
+  for (int level = 0; level < max_level_with_files; ++level) {
     CompactSingleLevel(level, begin, end);
   }
 }

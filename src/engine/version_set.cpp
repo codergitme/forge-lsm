@@ -1044,6 +1044,9 @@ Compaction* VersionSet::PickCompaction() {
 
 Compaction* VersionSet::CompactRange(int level, const InternalKey* begin,
                                      const InternalKey* end) {
+  if (level < 0 || level + 1 >= config::kNumLevels) {
+    return nullptr;
+  }
   std::vector<FileMetaData*> inputs;
   current_->GetOverlappingInputs(level, begin, end, &inputs);
   if (inputs.empty()) {
@@ -1072,6 +1075,9 @@ Compaction* VersionSet::CompactRange(int level, const InternalKey* begin,
 
 void VersionSet::SetupOtherInputs(Compaction* c) {
   const int level = c->level();
+  if (level + 1 >= config::kNumLevels) {
+    return;
+  }
   InternalKey smallest, largest;
   GetRange(c->inputs_[0], &smallest, &largest);
   current_->GetOverlappingInputs(level + 1, &smallest, &largest, &c->inputs_[1]);
