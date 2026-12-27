@@ -1,0 +1,29 @@
+# Build directories
+build/
+build-*/
+cmake-build-*/
+out/
+
+# Compiled artifacts
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test / benchmark artifacts
+*.db
+*.ldb
+*.sst
+*.log
+tmp/
+/tmp_forge_*
